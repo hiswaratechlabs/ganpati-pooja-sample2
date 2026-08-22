@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+:root {
+  --gold: #f5c76b;
+  --gold-deep: #c8912f;
+  --saffron: #ff8a34;
+  --maroon: #4a0e2e;
+  --plum: #1a0b2e;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-color: #c8912f #14061f;
+  scrollbar-width: thin;
+}
+
+body {
+  margin: 0;
+  background: #14061f;
+  color: #f7ecd8;
+  font-family: "Cormorant Garamond", Georgia, serif;
+  overflow-x: hidden;
+  scrollbar-color: #c8912f #14061f;
+  scrollbar-width: thin;
+}
+
+.font-cinzel { font-family: "Cinzel", serif; }
+.font-cormorant { font-family: "Cormorant Garamond", serif; }
+.font-marathi { 
+  font-family: "Tiro Devanagari Marathi", serif; 
+  line-height: 1.5 !important;
+  padding: 0.15em 0;
+}
+.font-yatra { font-family: "Yatra One", cursive; }
+
+/* ---- Gold text ---- */
+.text-gold-gradient {
+  background: linear-gradient(180deg, #ffe9b0 0%, #f5c76b 35%, #c8912f 70%, #ffe9b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+}
+
+/* ---- 3D perspective helpers ---- */
+.scene { perspective: 1400px; }
+.preserve-3d { transform-style: preserve-3d; }
+
+/* Glass / relief card */
+.card-3d {
+  background: linear-gradient(145deg, rgba(74, 14, 46, 0.55), rgba(26, 11, 46, 0.75));
+  border: 1px solid rgba(245, 199, 107, 0.35);
+  box-shadow:
+    0 30px 60px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(245, 199, 107, 0.25),
+    inset 0 -20px 40px -20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(6px);
+}
+
+/* ---- Animations ---- */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-22px) rotate(2deg); }
+}
+.animate-floaty { animation: floaty 6s ease-in-out infinite; }
+
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.animate-spin-slow { animation: spin-slow 60s linear infinite; }
+.animate-spin-rev { animation: spin-slow 90s linear infinite reverse; }
+
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.55; filter: drop-shadow(0 0 18px rgba(245,199,107,0.5)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 40px rgba(255,160,60,0.85)); }
+}
+.animate-glow { animation: glow-pulse 4s ease-in-out infinite; }
+
+@keyframes flicker {
+  0%, 100% { transform: scaleY(1) scaleX(1) translateY(0); opacity: 1; }
+  25% { transform: scaleY(1.1) scaleX(0.95) translateY(-1px); opacity: 0.9; }
+  50% { transform: scaleY(0.92) scaleX(1.05); opacity: 1; }
+  75% { transform: scaleY(1.05) scaleX(0.97) translateY(-1px); opacity: 0.95; }
+}
+.animate-flicker { animation: flicker 1.4s ease-in-out infinite; transform-origin: bottom center; }
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.shimmer-line {
+  background: linear-gradient(90deg, transparent, rgba(245,199,107,0.9), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+
+@keyframes petal-fall {
+  0% { transform: translateY(-10vh) translateX(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+@keyframes rise {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  15% { opacity: 0.9; }
+  100% { transform: translateY(-90vh) scale(0.2); opacity: 0; }
+}
+
+/* scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: #14061f; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#c8912f, #4a0e2e);
+  border-radius: 20px;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-100%); }
+}
+@keyframes marquee2 {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(0%); }
+}
+.animate-marquee { animation: marquee 25s linear infinite; }
+.animate-marquee2 { animation: marquee2 25s linear infinite; }
+
+/* Hide scrollbar utility */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
