@@ -11,7 +11,7 @@ import Intro from "./components/Intro";
 import AudioPlayer from "./components/AudioPlayer";
 import { useState, useEffect, useRef } from "react";
 
-const imgPath = "./public/images/";
+const imgPath = "/images/";
 
 const galleryRow1 = [
   "image1.jpeg",
